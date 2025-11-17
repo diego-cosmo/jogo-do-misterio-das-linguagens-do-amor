@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Jogo do Mistério das Linguagens do Amor - Livro as 5 linguagens do amor  das criança</title>
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+        }
+        h1, h2 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        h2 {
+            font-size: 1.2rem;
+            color: #34495e;
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 25px;
+        }
+        #quiz-container {
+            display: none; /* O quiz começa escondido */
+        }
+        #welcome-screen {
+            text-align: center;
+        }
+        #welcome-screen input[type="text"] {
+            width: 90%;
+            padding: 12px;
+            font-size: 1rem;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #ffffff;
+            background-color: #3498db;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+            box-sizing: border-box; /* Garante que o padding não estoure a largura */
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        #quiz-form {
+            display: flex;
+            flex-direction: column;
+        }
+        .question-block {
+            border: 1px solid #bdc3c7;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            padding: 15px;
+        }
+        .option {
+            display: block;
+            margin-bottom: 12px;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .option:hover {
+            background-color: #f9f9f9;
+        }
+        .option input[type="radio"] {
+            margin-right: 12px;
+        }
+        .btn-submit {
+            background-color: #27ae60;
+        }
+        .btn-submit:hover {
+            background-color: #2ecc71;
+        }
+        #results {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e8f6f3;
+            border: 2px solid #1abc9c;
+            border-radius: 8px;
+            text-align: center;
+            display: none; /* Começa oculto */
+        }
+        #results h2 {
+            background-color: transparent;
+            color: #16a085;
+            margin-top: 0;
+        }
+        /* --- NOVO CSS para o botão reiniciar --- */
+        #restart-btn {
+            background-color: #3498db;
+        }
+        #restart-btn:hover {
+            background-color: #2980b9;
+        }
+        /* --- FIM NOVO CSS --- */
+        #primary-language {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #1abc9c;
+        }
+        #primary-description {
+            font-style: italic;
+            margin-top: 10px;
+        }
+        #all-scores {
+            margin-top: 20px;
+            text-align: left;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="welcome-screen">
+            <h1>O Jogo do Mistério das Linguagens do Amor</h1>
+			<h3> Livro as 5 linguagens do amor das crianças </h3>
+            <p>Para começar, digite seu nome:</p>
+            <input type="text" id="player-name-input" placeholder="Digite seu nome aqui" required>
+            <button type="button" id="start-btn" class="btn">Começar o Jogo</button>
+        </div>
+
+        <div id="quiz-container">
+            <h1>O Jogo do Mistério das Linguagens do Amor</h1>
+			<h3> Livro as 5 linguagens do amor das crianças </h3>
+            <p>Em cada bloco, escolha a frase que você mais gosta e gostaria que sua mãe ou seu pai lhe dissesse.</p>
+
+            <form id="quiz-form">
+                
+                <fieldset class="question-block">
+                    <h2>Bloco 1</h2>
+                    <label class="option"><input type="radio" name="q1" value="A" required> A) Quero um abraço!</label>
+                    <label class="option"><input type="radio" name="q1" value="B"> B) Você é espetacular!</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 2</h2>
+                    <label class="option"><input type="radio" name="q2" value="C" required> C) Comprei um presente de aniversário para você!</label>
+                    <label class="option"><input type="radio" name="q2" value="D"> D) Vou ajudar você no seu trabalho.</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 3</h2>
+                    <label class="option"><input type="radio" name="q3" value="E" required> E) Vamos ao cinema.</label>
+                    <label class="option"><input type="radio" name="q3" value="A"> A) Toca aqui!</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 4</h2>
+                    <label class="option"><input type="radio" name="q4" value="B" required> B) Você é muito inteligente!</label>
+                    <label class="option"><input type="radio" name="q4" value="C"> C) Você já fez sua lista de Natal?</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 5</h2>
+                    <label class="option"><input type="radio" name="q5" value="D" required> D) Você me ajuda a preparar o jantar?</label>
+                    <label class="option"><input type="radio" name="q5" value="E"> E) Quero ir a lugares divertidos com você!</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 6</h2>
+                    <label class="option"><input type="radio" name="q6" value="A" required> A) Venha me dar um beijo!</label>
+                    <label class="option"><input type="radio" name="q6" value="B"> B) Você é a pessoa mais importante para mim!</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 7</h2>
+                    <label class="option"><input type="radio" name="q7" value="C" required> C) Tenho uma surpresa para você.</label>
+                    <label class="option"><input type="radio" name="q7" value="D"> D) Que tal fazermos alguma coisa bem legal?</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 8</h2>
+                    <label class="option"><input type="radio" name="q8" value="E" required> E) Vamos ver televisão juntos!</label>
+                    <label class="option"><input type="radio" name="q8" value="A"> A) Te peguei! Agora é sua vez.</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 9</h2>
+                    <label class="option"><input type="radio" name="q9" value="B" required> B) Parabéns pelo seu trabalho!</label>
+                    <label class="option"><input type="radio" name="q9" value="C"> C) Você merece uma surpresa especial!</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 10</h2>
+                    <label class="option"><input type="radio" name="q10" value="D" required> D) Convide seus amigos.</label>
+                    <label class="option"><input type="radio" name="q10" value="E"> E) Vamos ao seu restaurante predileto.</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 11</h2>
+                    <label class="option"><input type="radio" name="q11" value="A" required> A) Vou ficar bem juntinho de você!</label>
+                    <label class="option"><input type="radio" name="q11" value="B"> B) Você é uma criança espetacular!</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 12</h2>
+                    <label class="option"><input type="radio" name="q12" value="C" required> C) Fiz seu prato favorito.</label>
+                    <label class="option"><input type="radio" name="q12" value="D"> D) Vi seus deveres de casa. Estão ótimos!</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 13</h2>
+                    <label class="option"><input type="radio" name="q13" value="E" required> E) É muito divertido estar com você!</label>
+                    <label class="option"><input type="radio" name="q13" value="A"> A) Vamos apostar uma corrida!</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 14</h2>
+                    <label class="option"><input type="radio" name="q14" value="B" required> B) Puxa! Você conseguiu!</label>
+                    <label class="option"><input type="radio" name="q14" value="C"> C) Há um presente para você embaixo da cama!</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 15</h2>
+                    <label class="option"><input type="radio" name="q15" value="D" required> D) Arrumei seu quarto.</label>
+                    <label class="option"><input type="radio" name="q15" value="E"> E) Vamos jogar algo juntos.</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 16</h2>
+                    <label class="option"><input type="radio" name="q16" value="A" required> A) Você quer que eu coce suas costas?</label>
+                    <label class="option"><input type="radio" name="q16" value="B"> B) Você é capaz! Não desista!</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 17</h2>
+                    <label class="option"><input type="radio" name="q17" value="C" required> C) O que você gostaria de ganhar no seu aniversário?</label>
+                    <label class="option"><input type="radio" name="q17" value="D"> D) Podemos pegar seu amigo a caminho do cinema.</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 18</h2>
+                    <label class="option"><input type="radio" name="q18" value="E" required> E) Sempre gosto de fazer coisas com você.</label>
+                    <label class="option"><input type="radio" name="q18" value="A"> A) É muito gostoso abraçar você!</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 19</h2>
+                    <label class="option"><input type="radio" name="q19" value="B" required> B) Como você conseguiu? Que garoto inteligente!</label>
+                    <label class="option"><input type="radio" name="q19" value="C"> C) Não vejo a hora de dar seu presente!</label>
+                </fieldset>
+
+                <fieldset class="question-block">
+                    <h2>Bloco 20</h2>
+                    <label class="option"><input type="radio" name="q20" value="D" required> D) Não se preocupe! Vou buscá-lo a tempo!</label>
+                    <label class="option"><input type="radio" name="q20" value="E"> E) Vamos passar o dia fazendo o que você quiser!</label>
+                </fieldset>
+                <button type="submit" class="btn btn-submit">Descobrir minha Linguagem do Amor!</button>
+            </form>
+
+            <div id="results">
+                <h2 id="result-title">PARABÉNS!</h2> 
+                <p id="result-intro">Sua principal linguagem do amor é:</p>
+                
+                <div id="primary-language"></div>
+                <p id="primary-description"></p>
+                <hr>
+                <h3>Sua pontuação completa:</h3>
+                <div id="all-scores"></div>
+                
+                <button type="button" id="restart-btn" class="btn">Jogar Novamente</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Mapeamento das linguagens (não mudou)
+        const languageMap = {
+            A: { name: "Toque Físico", description: "Pessoas que comunicam amor por meio dessa linguagem gostam de receber abraços e beijos; também apreciam um 'Toca aqui!'." },
+            B: { name: "Palavras de Afirmação", description: "Pessoas que comunicam amor por meio dessa linguagem gostam que os outros digam que elas são especiais e excelentes no que fazem." },
+            C: { name: "Presentes", description: "Pessoas que comunicam amor por meio dessa linguagem se sentem bem quando alguém lhes dá um presente ou lhes faz uma surpresa." },
+            D: { name: "Atos de Serviço", description: "Pessoas que comunicam amor por meio dessa linguagem gostam quando os outros fazem aquilo que elas deveriam fazer, como ajudar nos trabalhos rotineiros e nos deveres de casa ou dar-lhes carona." },
+            E: { name: "Tempo de Qualidade", description: "Pessoas que comunicam amor por meio dessa linguagem gostam quando os outros fazem alguma atividade com elas, como ver um filme, comer fora ou jogar algo juntos." }
+        };
+
+        // --- SELEÇÃO DE ELEMENTOS ---
+        const startBtn = document.getElementById('start-btn');
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const quizContainer = document.getElementById('quiz-container');
+        const playerNameInput = document.getElementById('player-name-input');
+        const form = document.getElementById('quiz-form');
+        const resultsDiv = document.getElementById('results');
+        const restartBtn = document.getElementById('restart-btn'); // NOVO BOTÃO
+        
+        let playerName = ""; // Variável para guardar o nome
+
+        // --- LÓGICA DE INÍCIO DO JOGO ---
+        startBtn.addEventListener('click', function() {
+            playerName = playerNameInput.value.trim(); 
+            if (playerName === "") {
+                alert("Por favor, digite seu nome para começar!");
+            } else {
+                welcomeScreen.style.display = 'none';
+                quizContainer.style.display = 'block';
+                welcomeScreen.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // --- LÓGICA DE CÁLCULO DO QUIZ ---
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            const formData = new FormData(form);
+            const scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+
+            for (let value of formData.values()) {
+                scores[value]++;
+            }
+
+            let primaryLetter = 'A';
+            let maxScore = 0;
+
+            for (let letter in scores) {
+                if (scores[letter] > maxScore) {
+                    maxScore = scores[letter];
+                    primaryLetter = letter;
+                }
+            }
+
+            const primaryLanguage = languageMap[primaryLetter];
+            
+            // Personaliza as mensagens de resultado
+            const playerFirstName = playerName.split(' ')[0]; 
+            document.getElementById('result-title').textContent = `PARABÉNS, ${playerFirstName}!`;
+            document.getElementById('result-intro').textContent = `Sua principal linguagem do amor é:`;
+            
+            // Atualiza o resto dos resultados
+            document.getElementById('primary-language').textContent = primaryLanguage.name;
+            document.getElementById('primary-description').textContent = primaryLanguage.description;
+            
+            let allScoresHtml = '<ul>';
+            for (let letter in scores) {
+                allScoresHtml += `<li><strong>${languageMap[letter].name} (Letra ${letter}):</strong> ${scores[letter]} pontos</li>`;
+            }
+            allScoresHtml += '</ul>';
+
+            document.getElementById('all-scores').innerHTML = allScoresHtml;
+
+            // Mostra a div de resultados
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // --- LÓGICA DE REINICIAR O JOGO (NOVO) ---
+        restartBtn.addEventListener('click', function() {
+            // Esconde resultados e quiz
+            resultsDiv.style.display = 'none';
+            quizContainer.style.display = 'none';
+            
+            // Mostra tela de boas-vindas
+            welcomeScreen.style.display = 'block';
+            
+            // Limpa o formulário (desmarca todos os radios)
+            form.reset();
+            
+            // Limpa o campo de nome e a variável
+            playerNameInput.value = "";
+            playerName = "";
+            
+            // Rola para o topo
+            welcomeScreen.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>
